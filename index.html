@@ -63,7 +63,7 @@
   .tick.g b{color:var(--ok)}
 
   /* timeline */
-  .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+  .cols{display:block}
   .tl{list-style:none;margin:0;padding:0}
   .tl li{display:grid;grid-template-columns:96px 26px 1fr;gap:0 10px;position:relative;padding-bottom:18px}
   .tl li:last-child{padding-bottom:0}
@@ -140,25 +140,6 @@
     </div>
   </div>
 
-  <!-- SLA bar -->
-  <div class="card">
-    <h2>Return timeline · day 9 of 30</h2>
-    <div class="sla">
-      <div class="today"><div class="lab">Today · day 9</div><div class="ln"></div></div>
-      <div class="bar">
-        <div class="seg a"><div class="done" style="width:53%"></div>Delivery to return warehouse · 17 days<small>Pick-up point → warehouse in Moscow region</small></div>
-        <div class="seg b">Inbound<small>3 d</small></div>
-        <div class="seg c">Inspection · 10 days<small>Unpacking, 3 photos, result</small></div>
-      </div>
-      <div class="ticks">
-        <div class="tick" style="left:0%;transform:none;text-align:left"><b>05 Dec</b>Day 0 · accepted</div>
-        <div class="tick" style="left:56.7%"><b>22 Dec</b>Day 17</div>
-        <div class="tick g" style="left:66.7%"><b>25 Dec</b>Day 20 · received</div>
-        <div class="tick g" style="left:100%;transform:translateX(-100%);text-align:right"><b>04 Jan</b>Day 30 · results</div>
-      </div>
-    </div>
-  </div>
-
   <div class="cols">
     <!-- timeline -->
     <div class="card">
@@ -183,31 +164,7 @@
       </ul>
     </div>
 
-    <!-- right -->
-    <div>
-      <div class="card">
-        <h2>Inspection result</h2>
-        <div class="insp">
-          <div style="font-size:13px;font-weight:600;color:var(--ink)">Not available yet</div>
-          <div class="ph"><div>Waybill</div><div>Packaging</div><div>Item</div></div>
-          <div style="font-size:12px">Expected after the parcel is received at the warehouse · no later than 04 Jan 2027</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Return details</h2>
-        <div class="row"><span>Return reason (buyer)</span><b>Size doesn't fit</b></div>
-        <div class="row"><span>Disposal strategy</span><b>Inspect → return to China</b></div>
-        <div class="row"><span>Return waybill</span><b>RT 4017 2290 5531</b></div>
-        <div class="row"><span>Service fee</span><b>Charged after warehouse scan</b></div>
-        <button class="btn" disabled>File a delay claim · available from 05 Jan 2027</button>
-        <div class="note">If inspection results are not provided by 04 Jan 2027, you can file a claim within 120 days. Compensation is based on the order value, as set out in the Local Returns Service Agreement.</div>
-      </div>
-    </div>
   </div>
-
-  <div class="foot">Dates are guaranteed for Zone 1. All times are Moscow time (UTC+3).</div>
-  <div class="mock">MOCKUP · sample data</div>
 </div>
 </body>
 </html>
