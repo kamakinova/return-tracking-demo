@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return tracking — RO-2026120500418</title>
+<style>
+  :root{
+    --brand:#FF4A1C; --brand-bg:#FFF1EC;
+    --ok:#12A150; --ok-bg:#E7F6EE;
+    --wb:#A3128F; --un:#1F6FD1; --un2:#5FA0EE;
+    --ink:#1E2A3A; --muted:#6B7685; --line:#E5E8EE; --bg:#F3F5F8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);font-size:14px}
+  .top{background:#fff;border-bottom:1px solid var(--line)}
+  .top .in{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:14px}
+  .logo{font-weight:800;font-size:18px;color:var(--brand)}
+  .logo span{color:var(--ink);font-weight:600}
+  .crumbs{color:var(--muted);font-size:13px}
+  .lang{margin-left:auto;font-size:13px;color:var(--muted)}
+  .wrap{max-width:1080px;margin:24px auto 48px;padding:0 24px}
+  .card{background:#fff;border-radius:14px;box-shadow:0 1px 8px rgba(20,30,50,.06);padding:22px 26px;margin-bottom:18px}
+
+  /* header */
+  .head{display:flex;gap:20px;align-items:center}
+  .thumb{width:76px;height:76px;border-radius:10px;background:linear-gradient(135deg,#FFE3D8,#FFD0BF);display:flex;align-items:center;justify-content:center;font-size:34px}
+  .head h1{font-size:20px;margin:0 0 4px}
+  .meta{color:var(--muted);font-size:13px;line-height:1.7}
+  .meta b{color:var(--ink);font-weight:600}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;padding:6px 12px;border-radius:20px}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  .pill .d{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  .head .right{margin-left:auto;text-align:right}
+  .refund{font-size:12px;color:var(--muted);margin-top:8px}
+
+  /* status hero */
+  .hero{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:20px}
+  .box{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .box .k{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .box .v{font-size:18px;font-weight:700}
+  .box .s{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .box.now{background:var(--brand-bg);border-color:#FFD4C6}
+  .box.now .v{color:var(--brand)}
+
+  /* sla bar */
+  h2{font-size:16px;margin:0 0 14px}
+  .sla{position:relative;margin:34px 0 8px}
+  .bar{display:flex;height:40px;border-radius:9px;overflow:hidden;font-size:12.5px;font-weight:600;color:#fff}
+  .seg{display:flex;flex-direction:column;justify-content:center;padding:0 12px;position:relative}
+  .seg small{font-weight:400;opacity:.9;font-size:11px}
+  .seg.a{flex:17;background:var(--wb)}
+  .seg.b{flex:3;background:var(--un2);padding:0 6px;text-align:center}
+  .seg.c{flex:10;background:var(--un)}
+  .done{position:absolute;left:0;top:0;bottom:0;width:30%;background:repeating-linear-gradient(45deg,rgba(255,255,255,.0) 0 8px,rgba(255,255,255,.18) 8px 16px)}
+  .today{position:absolute;top:-30px;left:30%;transform:translateX(-50%);text-align:center}
+  .today .lab{background:var(--ink);color:#fff;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px;white-space:nowrap}
+  .today .ln{width:2px;height:58px;background:var(--ink);margin:2px auto 0}
+  .ticks{position:relative;height:42px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+  .tick{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap}
+  .tick b{display:block;color:var(--ink);font-size:12px}
+  .tick.g b{color:var(--ok)}
+
+  /* timeline */
+  .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{display:grid;grid-template-columns:96px 26px 1fr;gap:0 10px;position:relative;padding-bottom:18px}
+  .tl li:last-child{padding-bottom:0}
+  .tl .t{font-size:12px;color:var(--muted);text-align:right;padding-top:2px;line-height:1.4}
+  .tl .dot{width:14px;height:14px;border-radius:50%;margin:3px auto 0;background:var(--ok);position:relative;z-index:1}
+  .tl li::before{content:"";position:absolute;left:118px;top:18px;bottom:-2px;width:2px;background:var(--ok)}
+  .tl li.cur::before,.tl li.fut::before{background:var(--line)}
+  .tl li:last-child::before{display:none}
+  .tl li.cur .dot{background:var(--brand);box-shadow:0 0 0 5px var(--brand-bg)}
+  .tl li.fut .dot{background:#fff;border:2px solid #C9CFD8}
+  .tl .ev b{display:block;font-size:14px}
+  .tl li.fut .ev b{color:var(--muted);font-weight:600}
+  .tl .ev span{font-size:12.5px;color:var(--muted)}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:1px}
+  .tag.cur{background:var(--brand);color:#fff}
+  .tag.due{background:#EEF1F5;color:var(--muted)}
+
+  /* right column */
+  .insp{border:2px dashed #D5DAE2;border-radius:12px;padding:18px;text-align:center;color:var(--muted)}
+  .insp .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  .insp .ph div{aspect-ratio:1;border-radius:8px;background:#F1F3F6;display:flex;align-items:center;justify-content:center;font-size:11px}
+  .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .row:last-child{border-bottom:none}
+  .row span{color:var(--muted)}
+  .row b{font-weight:600;text-align:right}
+  .btn{display:block;width:100%;text-align:center;border-radius:9px;padding:10px;font-weight:600;font-size:13.5px;margin-top:12px;border:1px solid var(--line);background:#F6F7F9;color:#A0A8B4}
+  .note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:6px}
+  .mock{position:fixed;right:14px;bottom:14px;background:#1E2A3A;color:#fff;font-size:11px;padding:5px 10px;border-radius:6px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="logo">Marketplace <span>Returns</span></div>
+  <div class="crumbs">Seller Center › After-sales › Local returns › Tracking</div>
+  <div class="lang">English ▾</div>
+</div></div>
+
+<div class="wrap">
+
+  <!-- header -->
+  <div class="card">
+    <div class="head">
+      <div class="thumb">👟</div>
+      <div>
+        <h1>Return RO-2026120500418</h1>
+        <div class="meta">
+          Order <b>8162 4471 0935 2210</b> · Women's running shoes, size 38, ×1<br>
+          Buyer region <b>Novosibirsk Oblast</b> · Delivery zone <b>Zone 1</b> · After inspection: <b>return to China (Shenzhen)</b>
+        </div>
+      </div>
+      <div class="right">
+        <div class="pill ok"><span class="d"></span>On track</div>
+        <div class="refund">Buyer refunded on 05 Dec 2026: ¥ 312.40</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="box now">
+        <div class="k">Current status</div>
+        <div class="v">In transit to return warehouse</div>
+        <div class="s">Moscow region · updated today, 08:47</div>
+      </div>
+      <div class="box">
+        <div class="k">Received at warehouse — guaranteed by</div>
+        <div class="v">25 Dec 2026</div>
+        <div class="s">Day 20 · expected 16 Dec</div>
+      </div>
+      <div class="box">
+        <div class="k">Inspection results — guaranteed by</div>
+        <div class="v">04 Jan 2027</div>
+        <div class="s">Day 30 · 21 days left</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLA bar -->
+  <div class="card">
+    <h2>Return timeline · day 9 of 30</h2>
+    <div class="sla">
+      <div class="today"><div class="lab">Today · day 9</div><div class="ln"></div></div>
+      <div class="bar">
+        <div class="seg a"><div class="done" style="width:53%"></div>Delivery to return warehouse · 17 days<small>Pick-up point → warehouse in Moscow region</small></div>
+        <div class="seg b">Inbound<small>3 d</small></div>
+        <div class="seg c">Inspection · 10 days<small>Unpacking, 3 photos, result</small></div>
+      </div>
+      <div class="ticks">
+        <div class="tick" style="left:0%;transform:none;text-align:left"><b>05 Dec</b>Day 0 · accepted</div>
+        <div class="tick" style="left:56.7%"><b>22 Dec</b>Day 17</div>
+        <div class="tick g" style="left:66.7%"><b>25 Dec</b>Day 20 · received</div>
+        <div class="tick g" style="left:100%;transform:translateX(-100%);text-align:right"><b>04 Jan</b>Day 30 · results</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <!-- timeline -->
+    <div class="card">
+      <h2>Tracking history</h2>
+      <ul class="tl">
+        <li class="fut"><div class="t">by 04 Jan</div><div class="dot"></div>
+          <div class="ev"><b>Inspection completed <span class="tag due">GUARANTEED</span></b><span>Result and 3 photos will appear in Seller Center</span></div></li>
+        <li class="fut"><div class="t">by 25 Dec</div><div class="dot"></div>
+          <div class="ev"><b>Received at return warehouse <span class="tag due">GUARANTEED</span></b><span>Parcel scanned and accepted at the warehouse</span></div></li>
+        <li class="fut"><div class="t">exp. 15 Dec</div><div class="dot"></div>
+          <div class="ev"><b>Arrived at return warehouse</b><span>Bag delivered to the warehouse, Moscow region</span></div></li>
+        <li class="cur"><div class="t">14 Dec<br>08:47</div><div class="dot"></div>
+          <div class="ev"><b>In transit to return warehouse <span class="tag cur">NOW</span></b><span>Moscow region</span></div></li>
+        <li><div class="t">12 Dec<br>21:10</div><div class="dot"></div>
+          <div class="ev"><b>Packed into a bag</b><span>Sorting center, Moscow region · bag BG-55102</span></div></li>
+        <li><div class="t">11 Dec<br>06:02</div><div class="dot"></div>
+          <div class="ev"><b>At sorting center</b><span>Moscow region</span></div></li>
+        <li><div class="t">06 Dec<br>13:25</div><div class="dot"></div>
+          <div class="ev"><b>At transit point</b><span>Novosibirsk</span></div></li>
+        <li><div class="t">05 Dec<br>18:40</div><div class="dot"></div>
+          <div class="ev"><b>Accepted at pick-up point</b><span>Novosibirsk · the return clock starts</span></div></li>
+      </ul>
+    </div>
+
+    <!-- right -->
+    <div>
+      <div class="card">
+        <h2>Inspection result</h2>
+        <div class="insp">
+          <div style="font-size:13px;font-weight:600;color:var(--ink)">Not available yet</div>
+          <div class="ph"><div>Waybill</div><div>Packaging</div><div>Item</div></div>
+          <div style="font-size:12px">Expected after the parcel is received at the warehouse · no later than 04 Jan 2027</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Return details</h2>
+        <div class="row"><span>Return reason (buyer)</span><b>Size doesn't fit</b></div>
+        <div class="row"><span>Disposal strategy</span><b>Inspect → return to China</b></div>
+        <div class="row"><span>Return waybill</span><b>RT 4017 2290 5531</b></div>
+        <div class="row"><span>Service fee</span><b>Charged after warehouse scan</b></div>
+        <button class="btn" disabled>File a delay claim · available from 05 Jan 2027</button>
+        <div class="note">If inspection results are not provided by 04 Jan 2027, you can file a claim within 120 days. Compensation is based on the order value, as set out in the Local Returns Service Agreement.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">Dates are guaranteed for Zone 1. All times are Moscow time (UTC+3).</div>
+</div>
+<div class="mock">MOCKUP · sample data</div>
+</body>
+</html>
